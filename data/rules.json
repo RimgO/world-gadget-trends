@@ -26,7 +26,9 @@
   "P": {
    "mode": "links",
    "link_pattern": "/post-\\d+/?$",
-   "max_items": 30
+   "max_items": 30,
+   "add_only_known": true,
+   "_note": "ニュース見出しは製品名の抽出が不安定なので、他メディアに既にある製品と一致したものだけ追加"
   },
   "M": {
    "mode": "links",
@@ -81,7 +83,8 @@
    "genre": "desk",
    "keywords": [
     "モニターライト",
-    "ScreenBar"
+    "ScreenBar",
+    "Screen Bar"
    ]
   },
   {
@@ -433,8 +436,8 @@
    "keywords": [
     "モニター",
     "ディスプレイ",
-    "Monitor",
-    "Display"
+    "Display",
+    "Gaming Monitor"
    ]
   },
   {
@@ -621,7 +624,7 @@
   ]
  },
  "aliases": {
-  "AirPods Pro 3": "AirPods Pro 3"
+  "Meta Ray-Ban Smart Wayfarer": "Ray-Ban Meta Smart Wayfarer"
  },
  "stopwords": [
   "According to",

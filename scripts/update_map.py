@@ -153,7 +153,10 @@ def candidates(key: str, items, conf: dict, rules: dict, makers: list[str]):
         if any(sw.lower() in first_line.lower() for sw in rules["stopwords"]):
             continue
         if conf["mode"] == "headings":
+            if re.search(r"\d+選\s*$", first_line):
+                continue
             headline = first_line
+            first_line = re.split(r"\s*[|｜]\s*", first_line)[0]
             name = re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", clean_title(first_line))
             if len(name) < 2 or len(name) > 60:
                 continue
@@ -198,6 +201,11 @@ def match_existing(c: dict, index: dict, aliases: dict, urls: dict | None = None
     n = norm(name)
     if n in index:
         return index[n]
+    words = frozenset(unicodedata.normalize("NFKC", name).lower().split())
+    if len(words) >= 2:  # 語順違い（Meta Ray-Ban / Ray-Ban Meta）
+        for row in index.values():
+            if frozenset(unicodedata.normalize("NFKC", row[0]).lower().split()) == words:
+                return row
     if len(n) >= 6:
         for en, row in index.items():
             if len(en) >= 6 and (en in n or n in en):
@@ -236,6 +244,9 @@ def main():
             other = match_existing(c, any_index, rules["aliases"])  # 他メディアの既存製品に寄せる
             if other:
                 k, g, t, maker, name = other[7], other[2], other[4].split(",") if other[4] else [], other[1], other[0]
+            elif conf.get("add_only_known"):
+                review.append((key, c))  # ニュース系は既存製品と一致したものだけ追加
+                continue
             else:
                 name = c["name"]
             if c["href"].endswith("#noname"):
