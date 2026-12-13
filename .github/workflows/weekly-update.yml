@@ -32,6 +32,12 @@ jobs:
       - name: 情報源を取得してマップを更新
         run: python scripts/update_map.py
 
+      - name: 取得ログを表示
+        if: always()
+        run: |
+          [ -f update-report.md ] && cat update-report.md >> "$GITHUB_STEP_SUMMARY"
+          for f in debug/*.txt; do echo "===== $f"; head -n 200 "$f"; done || true
+
       - name: 取得ログを保存
         if: always()
         uses: actions/upload-artifact@v7
