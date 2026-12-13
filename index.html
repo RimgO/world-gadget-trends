@@ -109,6 +109,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .why b.none,.ws.none{color:light-dark(#9a1b1b,#ff9c9c)}
 .why a{display:inline!important}
 .ws{font-weight:700;font-size:13px}
+.why b.unk,.ws.unk{color:light-dark(#6b6b6b,#b0b0b0)}
 .wt td{vertical-align:top;font-size:14px}
 .wt td:nth-child(1){min-width:11em}.wt td:nth-child(2){min-width:12em}.wt td:nth-child(4){white-space:nowrap}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.wt td:nth-child(n){min-width:0}}
@@ -445,7 +446,8 @@ const WHY={
 "Hue Liane 360° Rope Light":["none","国内ラインアップでは確認できず","Philips Hue自体は日本でも販売されていますが、2026年秋の国内新製品にLianeは含まれていませんでした。","https://www.bcnretail.com/news/detail/20260929_663625.html"],
 "Arc Alarm Clock":["none","国内の正規販売は確認できず","米国の小規模なデザインブランドの製品で、販売は海外のショップやKickstarterが中心です。","https://www.core77.com/posts/120354/Analog-Alarm-Clock-with-a-Physical-Chime-is-a-Hit-on-Kickstarter"],
 "Hark Pro":["none","日本語対応・日本展開の情報なし","2026年10月に公開された米国スタートアップのAIアシスタントで、紹介記事に日本や日本語対応の記述はありません。","https://techcrunch.com/2026/10/06/hark-releases-an-ai-personal-assistant-with-a-focus-on-privacy/"]};
-const WL={sold:"日本でも発売済み",none:"日本では未発売・未確認"};
+const WL={unk:"未調査",sold:"日本でも発売済み",none:"日本では未発売・未確認"};
+for(const d of D)if(d.st==="os"&&!WHY[d.n])WHY[d.n]=["unk","日本での発売状況は未調査","毎週の自動更新で追加された製品で、まだ調べていません。",""];
 
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -458,7 +460,7 @@ const keysBy=st=>Object.keys(KR).filter(k=>ST(k)===st).sort((a,b)=>(KR[b].o+KR[b
 const kmx=Math.max(...Object.values(KR).map(v=>Math.max(v.o,v.j)));
 $("tBoth").innerHTML=keysBy("both").map(k=>`<li><button class="kb" data-k="${esc(k)}">${esc(k)}</button><span class="pair"><i class="mini o" style="width:${KR[k].o/kmx*56}px"></i><em>${KR[k].o}</em><i class="mini j" style="width:${KR[k].j/kmx*56}px"></i><em>${KR[k].j}</em></span></li>`).join("");
 $("tJp").innerHTML=keysBy("jp").map(k=>`<li><button class="kb" data-k="${esc(k)}">${esc(k)}</button><span class="pair"><i class="mini j" style="width:${KR[k].j/kmx*56}px"></i><em>${KR[k].j}</em></span></li>`).join("");
-$("tOs").innerHTML=D.filter(d=>d.st==="os").sort((a,b)=>(WHY[a.n][0]==="none")-(WHY[b.n][0]==="none")).map(d=>{const w=WHY[d.n];return`<tr><td><b>${esc(d.n)}</b><br><span class="note">${esc(d.m)}・${esc(d.k)}</span></td><td><span class="ws ${w[0]}">${WL[w[0]]}</span><br>${esc(w[1])}</td><td>${esc(w[2])}</td><td><a href="${esc(w[3])}" target="_blank" rel="noopener">根拠</a></td></tr>`}).join("");
+$("tOs").innerHTML=D.filter(d=>d.st==="os").sort((a,b)=>({sold:0,none:1,unk:2}[WHY[a.n][0]])-({sold:0,none:1,unk:2}[WHY[b.n][0]])).map(d=>{const w=WHY[d.n];return`<tr><td><b>${esc(d.n)}</b><br><span class="note">${esc(d.m)}・${esc(d.k)}</span></td><td><span class="ws ${w[0]}">${WL[w[0]]}</span><br>${esc(w[1])}</td><td>${esc(w[2])}</td><td>${w[3]?`<a href="${esc(w[3])}" target="_blank" rel="noopener">根拠</a>`:"—"}</td></tr>`}).join("");
 const nSold=D.filter(d=>d.st==="os"&&WHY[d.n][0]==="sold").length,nOs=D.filter(d=>d.st==="os").length;$("osSum").textContent=`海外のみの${nOs}製品のうち${nSold}製品は日本でも発売済みで、今回の日本の記事に載っていないだけでした。日本で販売が確認できなかったのは${nOs-nSold}製品です。`;
 $("nBoth").textContent=keysBy("both").length;$("nJp").textContent=keysBy("jp").length;
 const TAGS=["AI","翻訳・議事録","ノイキャン","ながら聴き","健康計測","MagSafe/Qi2","決済","月額0円","自動化","高画質","携帯性","長持ち","折りたたみ","半固体電池"];
@@ -532,7 +534,7 @@ svg.addEventListener("keydown",e=>{const g=e.target.closest(".nd");if(g&&(e.key=
 
 $("scope").innerHTML=[["","すべて"],["both","日米共通"],["jp","日本のみ"],["os","海外のみ"]].map(([v,l])=>`<button class="chip" data-s="${v}" aria-pressed="${v===""}">${l}</button>`).join("");
 $("tags").innerHTML='<span class="clab">機能</span><button class="chip" data-t="" aria-pressed="true">すべて</button>'+TAGS.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("");
-const card=d=>`<div class="it"><div class="nm">${esc(d.n)}</div><div class="mk">${esc(d.m)}</div><div class="ft">${esc(d.f)}</div>${d.t.length?`<div class="tg">${d.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<div class="bd ${d.st}">${STL[d.st]}：${esc(d.k)}</div>${WHY[d.n]?`<div class="why"><b class="${WHY[d.n][0]}">${WL[WHY[d.n][0]]}</b>${esc(WHY[d.n][1])}。${esc(WHY[d.n][2])} <a href="${esc(WHY[d.n][3])}" target="_blank" rel="noopener">根拠</a></div>`:""}<a href="${esc(d.u)}" target="_blank" rel="noopener">出典: ${esc(SRC[d.s][0].replace(/（.*$/,""))}</a></div>`;
+const card=d=>`<div class="it"><div class="nm">${esc(d.n)}</div><div class="mk">${esc(d.m)}</div><div class="ft">${esc(d.f)}</div>${d.t.length?`<div class="tg">${d.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<div class="bd ${d.st}">${STL[d.st]}：${esc(d.k)}</div>${WHY[d.n]?`<div class="why"><b class="${WHY[d.n][0]}">${WL[WHY[d.n][0]]}</b>${esc(WHY[d.n][1])}。${esc(WHY[d.n][2])}${WHY[d.n][3]?` <a href="${esc(WHY[d.n][3])}" target="_blank" rel="noopener">根拠</a>`:""}</div>`:""}<a href="${esc(d.u)}" target="_blank" rel="noopener">出典: ${esc(SRC[d.s][0].replace(/（.*$/,""))}</a></div>`;
 const render=()=>{
  const ok=d=>(!sf||d.s===sf)&&(!gf||d.g===gf)&&(!tag||d.t.includes(tag))&&(!st||d.st===st)&&(!key||d.k===key)&&(!q||(d.n+d.m+d.f+d.k).toLowerCase().includes(q));
  const ord={both:0,jp:1,os:1};

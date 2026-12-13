@@ -1,0 +1,55 @@
+name: 週次データ更新
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 毎週月曜 9:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Playwright をインストール
+        run: |
+          pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+
+      - name: 情報源を取得してマップを更新
+        run: python scripts/update_map.py
+
+      - name: 取得ログを保存
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fetch-debug
+          path: |
+            debug/
+            update-report.md
+          if-no-files-found: ignore
+
+      - name: 更新内容をPRにする
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: auto/weekly-update
+          delete-branch: true
+          add-paths: index.html
+          commit-message: "週次データ更新"
+          title: "週次データ更新"
+          body-path: update-report.md
+          labels: weekly-update
+          assignees: RimgO

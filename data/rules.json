@@ -1,0 +1,659 @@
+{
+ "_説明": "週次更新のルール。keysは上から順に照合し、最初にキーワードが製品名・見出しに含まれたものを採用（genreもそこから決まる）。aliasesは表記ゆれ→既存の製品名。stopwordsを含む見出しは製品ではないとして除外。",
+ "sources": {
+  "G": {
+   "mode": "headings",
+   "selector": "article h2, article h3, main h2, main h3"
+  },
+  "E": {
+   "mode": "headings",
+   "selector": "h2, h3, .product-name, [class*='product-title'], [class*='listicle'] h3"
+  },
+  "DG": {
+   "mode": "headings",
+   "selector": "article h2, article h3, .entry-content h2, .entry-content h3"
+  },
+  "DB": {
+   "mode": "headings",
+   "selector": "article h2, article h3, .entry-content h2, .entry-content h3"
+  },
+  "R": {
+   "mode": "headings",
+   "selector": "article h2, article h3, article h4, .entry-content h3, .entry-content h4"
+  },
+  "P": {
+   "mode": "links",
+   "link_pattern": "/post-\\d+/?$",
+   "max_items": 30
+  },
+  "M": {
+   "mode": "links",
+   "link_pattern": "makuake\\.com/project/[^/]+/?$",
+   "max_items": 60
+  }
+ },
+ "keys": [
+  {
+   "key": "折りたたみスマホ",
+   "genre": "phone",
+   "keywords": [
+    "Fold",
+    "Flip",
+    "折りたたみスマホ",
+    "Razr"
+   ]
+  },
+  {
+   "key": "AIグラス",
+   "genre": "xr",
+   "keywords": [
+    "Ray-Ban Meta",
+    "AIグラス",
+    "AI Glasses",
+    "Meta Glasses"
+   ]
+  },
+  {
+   "key": "XR・ARグラス",
+   "genre": "xr",
+   "keywords": [
+    "ARグラス",
+    "XREAL",
+    "VITURE",
+    "スマートグラス",
+    "AR Glasses"
+   ]
+  },
+  {
+   "key": "VRヘッドセット",
+   "genre": "xr",
+   "keywords": [
+    "VR",
+    "Quest",
+    "Vision Pro",
+    "Headset"
+   ]
+  },
+  {
+   "key": "モニターライト",
+   "genre": "desk",
+   "keywords": [
+    "モニターライト",
+    "ScreenBar"
+   ]
+  },
+  {
+   "key": "オープンイヤー",
+   "genre": "audio",
+   "keywords": [
+    "オープンイヤー",
+    "骨伝導",
+    "耳をふさがない",
+    "Open-ear",
+    "OpenFit",
+    "ながら聴き"
+   ]
+  },
+  {
+   "key": "ヘッドホン",
+   "genre": "audio",
+   "keywords": [
+    "ヘッドホン",
+    "ヘッドフォン",
+    "Headphones",
+    "AirPods Max",
+    "WH-1000"
+   ]
+  },
+  {
+   "key": "ポータブル電源",
+   "genre": "power",
+   "keywords": [
+    "ポータブル電源",
+    "Jackery",
+    "EcoFlow",
+    "Anker SOLIX"
+   ]
+  },
+  {
+   "key": "ワイヤレス充電",
+   "genre": "power",
+   "keywords": [
+    "ワイヤレス充電",
+    "Qi2",
+    "MagSafe充電",
+    "Wireless Charger"
+   ]
+  },
+  {
+   "key": "MagSafeスタンド・ケース",
+   "genre": "power",
+   "keywords": [
+    "MagSafe",
+    "スタンド",
+    "ケース"
+   ]
+  },
+  {
+   "key": "ロボット掃除機",
+   "genre": "home",
+   "keywords": [
+    "ロボット掃除機",
+    "Roomba",
+    "ルンバ",
+    "Robot Vacuum",
+    "Roborock"
+   ]
+  },
+  {
+   "key": "ロボット芝刈り機",
+   "genre": "home",
+   "keywords": [
+    "芝刈り",
+    "Mower"
+   ]
+  },
+  {
+   "key": "スマートリング",
+   "genre": "wear",
+   "keywords": [
+    "スマートリング",
+    "Oura",
+    "Smart Ring",
+    "RingConn"
+   ]
+  },
+  {
+   "key": "スマートウォッチ",
+   "genre": "wear",
+   "keywords": [
+    "スマートウォッチ",
+    "Apple Watch",
+    "Galaxy Watch",
+    "Pixel Watch",
+    "Smartwatch",
+    "Garmin"
+   ]
+  },
+  {
+   "key": "電子書籍リーダー",
+   "genre": "phone",
+   "keywords": [
+    "Kindle",
+    "Kobo",
+    "電子書籍",
+    "E-reader",
+    "電子ペーパー"
+   ]
+  },
+  {
+   "key": "AI録音・翻訳デバイス",
+   "genre": "ai",
+   "keywords": [
+    "ボイスレコーダー",
+    "AIレコーダー",
+    "録音",
+    "文字起こし",
+    "議事録",
+    "翻訳機",
+    "翻訳デバイス",
+    "PLAUD",
+    "Notta",
+    "NotePin"
+   ]
+  },
+  {
+   "key": "家庭用ファブ機器",
+   "genre": "hobby",
+   "keywords": [
+    "3Dプリンター",
+    "レーザー",
+    "3D Printer",
+    "Bambu",
+    "カッティング"
+   ]
+  },
+  {
+   "key": "写真プリント",
+   "genre": "cam",
+   "keywords": [
+    "プリンター",
+    "チェキ",
+    "instax",
+    "Printer",
+    "フォトプリント"
+   ]
+  },
+  {
+   "key": "小型デスクトップ",
+   "genre": "pc",
+   "keywords": [
+    "Mac mini",
+    "ミニPC",
+    "Mini PC",
+    "デスクトップ"
+   ]
+  },
+  {
+   "key": "ノートPC",
+   "genre": "pc",
+   "keywords": [
+    "ノートPC",
+    "ノートパソコン",
+    "MacBook",
+    "Laptop",
+    "ThinkPad",
+    "Zenbook",
+    "Surface Laptop"
+   ]
+  },
+  {
+   "key": "タブレット",
+   "genre": "phone",
+   "keywords": [
+    "タブレット",
+    "iPad",
+    "Tablet",
+    "Galaxy Tab"
+   ]
+  },
+  {
+   "key": "PCスタンド・昇降デスク",
+   "genre": "desk",
+   "keywords": [
+    "昇降デスク",
+    "スタンディングデスク",
+    "PCスタンド",
+    "FlexiSpot",
+    "Standing Desk"
+   ]
+  },
+  {
+   "key": "紛失防止タグ",
+   "genre": "power",
+   "keywords": [
+    "AirTag",
+    "紛失防止",
+    "Tile",
+    "トラッカー",
+    "Tracker Tag"
+   ]
+  },
+  {
+   "key": "スマートロック",
+   "genre": "home",
+   "keywords": [
+    "スマートロック",
+    "Smart Lock",
+    "SwitchBot ロック",
+    "Lock"
+   ]
+  },
+  {
+   "key": "Wi-Fiルーター",
+   "genre": "home",
+   "keywords": [
+    "ルーター",
+    "Router",
+    "Wi-Fi 7",
+    "Archer",
+    "Wi-Fi"
+   ]
+  },
+  {
+   "key": "配信・Web会議機材",
+   "genre": "desk",
+   "keywords": [
+    "Webカメラ",
+    "ウェブカメラ",
+    "マイク",
+    "Webcam",
+    "会議カメラ",
+    "Microphone"
+   ]
+  },
+  {
+   "key": "ジンバル・アクションカメラ",
+   "genre": "cam",
+   "keywords": [
+    "ジンバル",
+    "アクションカメラ",
+    "GoPro",
+    "Osmo",
+    "Insta360",
+    "DJI"
+   ]
+  },
+  {
+   "key": "プロジェクター",
+   "genre": "cam",
+   "keywords": [
+    "プロジェクター",
+    "Projector",
+    "Nebula",
+    "XGIMI",
+    "Xgimi",
+    "Aladdin"
+   ]
+  },
+  {
+   "key": "ゲーミング機器",
+   "genre": "pc",
+   "keywords": [
+    "ゲーム機",
+    "ゲーミング",
+    "Switch",
+    "PlayStation",
+    "PS5",
+    "Xbox",
+    "Steam",
+    "コントローラー",
+    "ROG Ally",
+    "Legion Go"
+   ]
+  },
+  {
+   "key": "キーボード・マウス",
+   "genre": "desk",
+   "keywords": [
+    "キーボード",
+    "マウス",
+    "トラックボール",
+    "Keyboard",
+    "Mouse",
+    "MX MASTER",
+    "MX Keys",
+    "HHKB"
+   ]
+  },
+  {
+   "key": "ノイキャンイヤホン",
+   "genre": "audio",
+   "keywords": [
+    "ノイキャン",
+    "ノイズキャンセリング",
+    "AirPods Pro",
+    "WF-1000",
+    "完全ワイヤレス",
+    "イヤホン",
+    "Earbuds",
+    "Buds"
+   ]
+  },
+  {
+   "key": "NAS・ストレージ",
+   "genre": "desk",
+   "keywords": [
+    "NAS",
+    "SSD",
+    "ストレージ",
+    "HDD",
+    "microSD"
+   ]
+  },
+  {
+   "key": "モバイルバッテリー",
+   "genre": "power",
+   "keywords": [
+    "モバイルバッテリー",
+    "Power Bank",
+    "Powerbank",
+    "バッテリー"
+   ]
+  },
+  {
+   "key": "巻き取り・磁気ケーブル/充電器",
+   "genre": "power",
+   "keywords": [
+    "ケーブル",
+    "充電器",
+    "Charger",
+    "GaN",
+    "巻き取り"
+   ]
+  },
+  {
+   "key": "フラッグシップスマホ",
+   "genre": "phone",
+   "keywords": [
+    "iPhone",
+    "Galaxy S",
+    "Pixel",
+    "Xperia",
+    "スマホ",
+    "スマートフォン",
+    "Smartphone"
+   ]
+  },
+  {
+   "key": "モニター",
+   "genre": "desk",
+   "keywords": [
+    "モニター",
+    "ディスプレイ",
+    "Monitor",
+    "Display"
+   ]
+  },
+  {
+   "key": "スピーカー",
+   "genre": "audio",
+   "keywords": [
+    "スピーカー",
+    "Speaker",
+    "サウンドバー",
+    "Soundbar"
+   ]
+  },
+  {
+   "key": "テレビ・視聴機器",
+   "genre": "cam",
+   "keywords": [
+    "テレビ",
+    "TV",
+    "Fire TV",
+    "Apple TV",
+    "Chromecast"
+   ]
+  },
+  {
+   "key": "スマートホームハブ",
+   "genre": "home",
+   "keywords": [
+    "スマートホーム",
+    "ハブ",
+    "Hub",
+    "Echo",
+    "Nest",
+    "スマートスピーカー"
+   ]
+  },
+  {
+   "key": "リカバリー機器",
+   "genre": "wear",
+   "keywords": [
+    "マッサージ",
+    "リカバリー",
+    "Theragun",
+    "Therabody",
+    "Massage"
+   ]
+  },
+  {
+   "key": "DIY工具",
+   "genre": "hobby",
+   "keywords": [
+    "工具",
+    "ドライバー",
+    "電動",
+    "Tool"
+   ]
+  },
+  {
+   "key": "スマート照明",
+   "genre": "home",
+   "keywords": [
+    "照明",
+    "ライト",
+    "Hue",
+    "Light"
+   ]
+  },
+  {
+   "key": "体組成計",
+   "genre": "wear",
+   "keywords": [
+    "体組成計",
+    "体重計",
+    "Scale"
+   ]
+  },
+  {
+   "key": "ミラーレスカメラ",
+   "genre": "cam",
+   "keywords": [
+    "ミラーレス",
+    "カメラ",
+    "Camera",
+    "α7",
+    "EOS",
+    "Lumix"
+   ]
+  },
+  {
+   "key": "AIコンパニオンロボット",
+   "genre": "ai",
+   "keywords": [
+    "ロボット",
+    "Robot",
+    "コンパニオン"
+   ]
+  }
+ ],
+ "tags": {
+  "AI": [
+   "AI",
+   "Gemini",
+   "ChatGPT",
+   "Copilot",
+   "Alexa+"
+  ],
+  "翻訳・議事録": [
+   "翻訳",
+   "議事録",
+   "文字起こし",
+   "Translate"
+  ],
+  "ノイキャン": [
+   "ノイキャン",
+   "ノイズキャンセリング",
+   "ANC",
+   "Noise Cancel"
+  ],
+  "ながら聴き": [
+   "オープンイヤー",
+   "骨伝導",
+   "ながら聴き",
+   "Open-ear"
+  ],
+  "健康計測": [
+   "心拍",
+   "睡眠",
+   "血中酸素",
+   "体組成",
+   "健康",
+   "Health",
+   "Sleep"
+  ],
+  "MagSafe/Qi2": [
+   "MagSafe",
+   "Qi2"
+  ],
+  "決済": [
+   "決済",
+   "Suica",
+   "Pay",
+   "タッチ決済"
+  ],
+  "月額0円": [
+   "月額0円",
+   "サブスク不要",
+   "サブスクなし",
+   "No subscription"
+  ],
+  "自動化": [
+   "自動",
+   "オート",
+   "Auto"
+  ],
+  "高画質": [
+   "4K",
+   "8K",
+   "有機EL",
+   "OLED",
+   "高画質",
+   "HDR"
+  ],
+  "携帯性": [
+   "小型",
+   "軽量",
+   "コンパクト",
+   "ポケット",
+   "超小型",
+   "Compact",
+   "Portable"
+  ],
+  "長持ち": [
+   "長時間",
+   "大容量",
+   "長持ち",
+   "Battery life"
+  ],
+  "折りたたみ": [
+   "折りたたみ",
+   "Fold",
+   "Flip"
+  ],
+  "半固体電池": [
+   "半固体"
+  ]
+ },
+ "aliases": {
+  "AirPods Pro 3": "AirPods Pro 3"
+ },
+ "stopwords": [
+  "まとめ",
+  "目次",
+  "関連記事",
+  "おすすめ記事",
+  "人気記事",
+  "カテゴリー",
+  "プロフィール",
+  "コメント",
+  "シェア",
+  "Related",
+  "Newsletter",
+  "Sign up",
+  "Advertisement",
+  "Shop",
+  "Best ",
+  "How we",
+  "Why trust",
+  "FAQ",
+  "よくある質問",
+  "選び方",
+  "最後に",
+  "おわりに",
+  "はじめに",
+  "まとめ",
+  "ランキング",
+  "この記事",
+  "筆者",
+  "Amazon",
+  "楽天",
+  "価格を見る",
+  "詳細を見る",
+  "応援購入",
+  "プロジェクト"
+ ]
+}
