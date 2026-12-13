@@ -68,7 +68,7 @@ def kw_hit(text: str, kw: str) -> bool:
 def clean_title(t: str) -> str:
     t = unicodedata.normalize("NFKC", t)
     t = re.sub(r"\s+", " ", t).strip()
-    t = re.sub(r"^(第?\d+(位|\.|、|\)|:)?\s*|No\.\s*\d+\s*|[①-⑳]\s*)", "", t)
+    t = re.sub(r"^(第?\d+(位|\.|、|\)|:)\s*|No\.\s*\d+\s*|[①-⑳]\s*)", "", t)
     t = re.sub(r"^【[^】]*】\s*", "", t)
     return t.strip(" 　-–—:：|")
 
@@ -77,16 +77,25 @@ PRODUCT_RE = re.compile(r"[A-Za-z][A-Za-z0-9+\-.]*(?:\s+[A-Za-z0-9+\-.()]+){0,5}
 
 
 def name_from_headline(t: str, makers: list[str]) -> str:
-    """ニュース見出しから製品名らしい部分を取り出す（英数字の並び。なければ先頭の句まで）。"""
+    """ニュース見出しやキャッチコピーから製品名らしい部分を取り出す。見つからなければ空文字。
+
+    1) 「」『』で囲まれた語  2) 大文字小文字が混ざる/数字を含む英数字の並び（例: Rainy75 V2, xTool C1）
+    """
     t = clean_title(t)
+    for q in re.findall(r"[「『]([^」』]{2,40})[」』]", t):
+        if re.search(r"[A-Za-z0-9ァ-ヶ]", q):
+            return q.strip()
     best = ""
     for m in PRODUCT_RE.finditer(t):
-        cand = m.group(0).strip(" .-")
-        if len(cand) >= 3 and len(cand) > len(best) and cand.lower() not in ("ai", "usb", "wi-fi"):
+        cand = m.group(0).strip(" .-()")
+        first = cand.split()[0]
+        if len(cand) < 3 or (first.isupper() and len(first) <= 5 and " " not in cand):
+            continue  # AI, LED, NAND, RED のような略語だけのものは除外
+        if not (re.search(r"\d", cand) or re.search(r"[a-z][A-Z]|[A-Z][a-z]", cand) or " " in cand):
+            continue
+        if len(cand) > len(best):
             best = cand
-    if best:
-        return best
-    return re.split(r"[、。，,「」『』!！?？]|が|を|に|で", t)[0][:30]
+    return best
 
 
 # ---------- 取得と抽出 ----------
@@ -133,20 +142,27 @@ def fetch_all(src: dict, rules: dict):
 
 def candidates(key: str, items, conf: dict, rules: dict, makers: list[str]):
     seen, out = set(), []
+    stop_at = re.compile(conf["stop_at"]) if conf.get("stop_at") else None
     for text, href in items:
         text = (text or "").strip()
+        if stop_at and stop_at.search(text):
+            break
         if not text or len(text) > 120:
             continue
         first_line = text.split("\n")[0]
         if any(sw.lower() in first_line.lower() for sw in rules["stopwords"]):
             continue
         if conf["mode"] == "headings":
-            name, headline = clean_title(first_line), first_line
+            headline = first_line
+            name = re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", clean_title(first_line))
             if len(name) < 2 or len(name) > 60:
                 continue
         else:
             headline = clean_title(first_line)
             name = name_from_headline(headline, makers)
+            if not name:
+                name = headline[:40]
+                href = href + "#noname"
         n = norm(name)
         if not n or n in seen:
             continue
@@ -170,7 +186,14 @@ def classify(c: dict, rules: dict, makers: list[str], tags_allowed: list[str]):
     return key, genre, tags, maker
 
 
-def match_existing(c: dict, index: dict, aliases: dict):
+def slug(url: str) -> str:
+    m = re.search(r"(?:/project/|/)(post-\d+|[^/]+)/?$", url or "")
+    return m.group(1).lower() if m else ""
+
+
+def match_existing(c: dict, index: dict, aliases: dict, urls: dict | None = None):
+    if urls and c["href"] and slug(c["href"]) in urls:
+        return urls[slug(c["href"])]
     name = aliases.get(c["name"], c["name"])
     n = norm(name)
     if n in index:
@@ -200,11 +223,12 @@ def main():
             failed.append((key, f"製品候補が{len(cands)}件しか見つからず、抽出ルールが合っていない可能性があります"))
             continue
         index = {norm(r[0]): r for r in mine}
+        urls = {slug(r[6]): r for r in mine if r[6]}
         any_index = {norm(r[0]): r for r in rows}
         matched = set()
         new_here = 0
         for c in cands:
-            hit = match_existing(c, index, rules["aliases"])
+            hit = match_existing(c, index, rules["aliases"], urls)
             if hit:
                 matched.add(id(hit))
                 continue
@@ -214,6 +238,10 @@ def main():
                 k, g, t, maker, name = other[7], other[2], other[4].split(",") if other[4] else [], other[1], other[0]
             else:
                 name = c["name"]
+            if c["href"].endswith("#noname"):
+                c["href"] = c["href"][:-7]
+                review.append((key, c))
+                continue
             if not k or g not in genres or new_here >= MAX_NEW_PER_SOURCE:
                 review.append((key, c))
                 continue

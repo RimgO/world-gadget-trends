@@ -3,7 +3,8 @@
  "sources": {
   "G": {
    "mode": "headings",
-   "selector": "article h2, article h3, main h2, main h3"
+   "selector": "article h2, article h3, main h2, main h3",
+   "_note": "Cloudflareの確認画面でActionsからは読めないことが多い（失敗時は据え置き）"
   },
   "E": {
    "mode": "headings",
@@ -15,7 +16,8 @@
   },
   "DB": {
    "mode": "headings",
-   "selector": "article h2, article h3, .entry-content h2, .entry-content h3"
+   "selector": "article h2, article h3, .entry-content h2, .entry-content h3",
+   "stop_at": "生活家電編|生活雑貨"
   },
   "R": {
    "mode": "headings",
@@ -622,38 +624,48 @@
   "AirPods Pro 3": "AirPods Pro 3"
  },
  "stopwords": [
-  "まとめ",
-  "目次",
-  "関連記事",
-  "おすすめ記事",
-  "人気記事",
-  "カテゴリー",
-  "プロフィール",
-  "コメント",
-  "シェア",
-  "Related",
-  "Newsletter",
-  "Sign up",
+  "According to",
   "Advertisement",
-  "Shop",
+  "Amazon",
   "Best ",
-  "How we",
-  "Why trust",
   "FAQ",
-  "よくある質問",
-  "選び方",
-  "最後に",
+  "How we",
+  "Newsletter",
+  "Related",
+  "Shop",
+  "Sign up",
+  "Thanks for joining",
+  "Why trust",
+  "おすすめガジェット",
+  "おすすめ本",
+  "おすすめ記事",
   "おわりに",
+  "この記事",
+  "しばらくお待ちください",
   "はじめに",
   "まとめ",
+  "よくある質問",
+  "カテゴリー",
+  "ガジェットとは",
+  "コメント",
+  "シェア",
+  "プロジェクト",
+  "プロフィール",
   "ランキング",
-  "この記事",
-  "筆者",
-  "Amazon",
-  "楽天",
+  "人気記事",
   "価格を見る",
-  "詳細を見る",
+  "年別",
   "応援購入",
-  "プロジェクト"
+  "最後に",
+  "楽天",
+  "生活をより",
+  "目次",
+  "筆者",
+  "詳細を見る",
+  "買ってよかったもの",
+  "選び方",
+  "関連のおすすめ",
+  "関連のガジェット",
+  "関連記事"
  ]
 }
