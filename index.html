@@ -427,7 +427,39 @@ HDL-LHシリーズ|アイ・オー・データ|desk|創業50周年の法人向�
 iPhone Duo|Apple|phone|交換用画面が品薄、出荷待ちは2〜3週間に改善|折りたたみ|P|post-139240/|折りたたみスマホ
 Galaxy S27 Ultra（噂）|Samsung|phone|のぞき見防止機能が大幅進化との噂||P|post-139193/|フラッグシップスマホ
 Jackery ポータブル電源|Jackery|power|ブラックフライデーで最大52%オフ||P|post-138217/|ポータブル電源
-スマートウォッチ計画（噂）|Meta|wear|AIエージェント「Muse」を軸に復活か|AI|P|post-139134/|スマートウォッチ`;
+スマートウォッチ計画（噂）|Meta|wear|AIエージェント「Muse」を軸に復活か|AI|P|post-139134/|スマートウォッチ
+HP Sprocket 2x3" Insant Photo Printer|HP|cam|||E||写真プリント
+Philips Hue Play Gradient Light Tube|Philips Hue|home|||E||スマート照明
+Nintendo Switch 2 + Mario Kart World Bundle|Nintendo|pc|Nintendo Switch 2 + Mario Kart World Bundle (includes 3-mont||E||ゲーミング機器
+Koss Porta Pro On-Ear Headphones||audio|||E||ヘッドホン
+Apple AirPods Pro 3|Apple|audio|||E||ノイキャンイヤホン
+iRobot Roomba Plus 515 Combo Robot Vacuum & Mop||home|||E||ロボット掃除機
+AirTag (4個入り)|Apple|power|Apple AirTag (2nd Generation) - 4 Pac k||E||紛失防止タグ
+BenQ Screen Bar|BenQ|desk|BenQ Screen Bar（デスクライト）||DG||モニターライト
+Galaxy Z Fold8||phone|Galaxy Z Fold8（折りたたみスマホ）|折りたたみ|DG||折りたたみスマホ
+Aulumu G05 多機能スマホスタンド||power|||DG||MagSafeスタンド・ケース
+Master&Dynamic MH40||audio|Master&Dynamic MH40（ヘッドフォン）||DG||ヘッドホン
+PENDORA 48E||hobby|PENDORA 48E（電動ドライバーキット）||DG||DIY工具
+HOTO 12V ブラシレスドリルドライバーセット|HOTO|hobby|HOTO 12V ブラシレスドリルドライバーセット（DIYツールセット）||DG||DIY工具
+XGIMI Halo+|XGIMI|cam|XGIMI Halo+（モバイルプロジェクター）||DG||プロジェクター
+テプラ PRO SR-MK1||cam|テプラ PRO SR-MK1（ラベルプリンター）||DG||写真プリント
+スマスタ||power|スマスタ（ガジェットケース）||DG||MagSafeスタンド・ケース
+RingConn Gen 3|RingConn|wear|RingConn Gen 3（スマートリング）|健康計測,月額0円|DB||スマートリング
+nasne|バッファロー|cam|nasne（ネットワークレコーダー）||DB||テレビ・視聴機器
+Majextand|ONED|desk|Majextand（ノートパソコンスタンド）|携帯性|DB||PCスタンド・昇降デスク
+セサミ5||home|セサミ5（スマートロック）||DB||スマートロック
+サンワダイレクト 電動エアダスター|サンワダイレクト|hobby|||DB||DIY工具
+スパイラルケーブル|CIO|power|CIO スパイラルケーブル||DB||巻き取り・磁気ケーブル/充電器
+Master&Dynamic MH40||audio|Master&Dynamic MH40（ヘッドフォン）||DB||ヘッドホン
+Anker USB-C 2-in-1カードリーダー|Anker|pc|Anker USB-C 2-in-1カードリーダー｜SDカードの写真をすぐMacBookへ||R||ノートPC
+SHUWEI 360°回転式ノートパソコン冷却スタンド||power|SHUWEI 360°回転式ノートパソコン冷却スタンド｜目線を上げて快適に作業||R||MagSafeスタンド・ケース
+Nikon Z5II|Nikon|cam|Nikon Z5Ⅱ｜レビュー写真から旅行まで使えるフルサイズカメラ||R||ミラーレスカメラ
+MOFT 8-in-1多機能スタンド|MOFT|power|MOFT 8-in-1多機能スタンド｜スタンドも財布もスマホ一台に||R||MagSafeスタンド・ケース
+PGYTECH OneGo ドローストリングバッグ|PGYTECH|cam|PGYTECH OneGo ドローストリングバッグ｜カメラをもっと気軽に持ち出せる||R||ミラーレスカメラ
+HomeView|Apple|home|アップル、ロボットアーム搭載「HomeView」を2027年6月のWWDCで披露か|自動化|P|post-139404/|スマートホームハブ
+AI NAS||desk|PCをAI NASに!次世代ストレージ／一瞬で保存&共有、AIで検索|AI|M|fanxiang/|NAS・ストレージ
+Cricut|Cricut|cam|Cricut／写真やイラストをシールに!全自動フォトステッカープリンター|自動化|M|cricutstickerpix/|写真プリント
+iPhone 17e|Apple|phone|日常の撮影領域、その先へ。iPhoneで超望遠を実現する本格光学レンズ||M|reeflex_ultra/|フラッグシップスマホ`;
 const D=RAW.split("\n").map(l=>{const [n,m,g,f,t,s,u,k]=l.split("|");return{n,m,g,f,k,t:t?t.split(","):[],s,r:SRC[s][2],u:u?(s==="M"?MK+u:PW+u):SRC[s][1]}});
 const KR={};for(const d of D){(KR[d.k]??={o:0,j:0})[d.r]++}
 const ST=k=>KR[k].o&&KR[k].j?"both":KR[k].j?"jp":"os";
