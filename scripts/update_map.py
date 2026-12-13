@@ -83,7 +83,7 @@ def name_from_headline(t: str, makers: list[str]) -> str:
     """
     t = clean_title(t)
     for q in re.findall(r"[「『]([^」』]{2,40})[」』]", t):
-        if re.search(r"[A-Za-z0-9ァ-ヶ]", q):
+        if re.search(r"[A-Za-z0-9]", q) or (len(q) <= 10 and re.search(r"[ァ-ヶ]", q)):
             return q.strip()
     best = ""
     for m in PRODUCT_RE.finditer(t):
@@ -128,7 +128,7 @@ def fetch_all(src: dict, rules: dict):
                     items = [(t, h) for t, h in items if pat.search(h)]
                 DEBUG_DIR.mkdir(exist_ok=True)
                 (DEBUG_DIR / f"{key}.txt").write_text(
-                    f"status ok\nurl {page.url}\ntitle {page.title()}\n\n" + "\n".join(f"{t!r}\t{h}" for t, h in items),
+                    f"status ok\nurl {page.url}\ntitle {page.title()}\n\n" + "\n".join(f"{t!r}\t{h}" for t, h in items) + "\n",
                     encoding="utf-8")
                 results[key] = items
             except Exception as e:  # 取得失敗は据え置き
@@ -281,6 +281,7 @@ def write_report(src, added, review, failed, missing, ok):
     L += [f"- [{k}] {n}" for k, n in missing] + ["", "</details>", ""]
     L += ["「海外のみ」になった新製品はページ上で「未調査」と表示されます。日本での発売状況が分かったら index.html の WHY に追記してください。"]
     REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 if __name__ == "__main__":
