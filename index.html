@@ -459,7 +459,11 @@ PGYTECH OneGo ドローストリングバッグ|PGYTECH|cam|PGYTECH OneGo ドロ
 HomeView|Apple|home|アップル、ロボットアーム搭載「HomeView」を2027年6月のWWDCで披露か|自動化|P|post-139404/|スマートホームハブ
 AI NAS||desk|PCをAI NASに!次世代ストレージ／一瞬で保存&共有、AIで検索|AI|M|fanxiang/|NAS・ストレージ
 Cricut|Cricut|cam|Cricut／写真やイラストをシールに!全自動フォトステッカープリンター|自動化|M|cricutstickerpix/|写真プリント
-iPhone 17e|Apple|phone|日常の撮影領域、その先へ。iPhoneで超望遠を実現する本格光学レンズ||M|reeflex_ultra/|フラッグシップスマホ`;
+iPhone 17e|Apple|phone|日常の撮影領域、その先へ。iPhoneで超望遠を実現する本格光学レンズ||M|reeflex_ultra/|フラッグシップスマホ
+Belkin Portable Charger 25K|Belkin|power||携帯性|E||巻き取り・磁気ケーブル/充電器
+Apple Watch Ultra 4|Apple|wear|アップル、2027年にApple Watch全3モデルを全面刷新か。watchOSも健康トラッキング中心に抜本見直しとの|健康計測,長持ち|P|post-139707/|スマートウォッチ
+S100||cam|外して撮る 手元で見る 親指サイズに最大4Kを凝縮した分離式カメラ「S100」|高画質|M|s100/|ミラーレスカメラ
+MakerPi Tiwrench||hobby|工具をもっとスマートに。持ち歩ける多機能レンチMakerPi Tiwrench||M|tiwrench/|DIY工具`;
 const D=RAW.split("\n").map(l=>{const [n,m,g,f,t,s,u,k]=l.split("|");return{n,m,g,f,k,t:t?t.split(","):[],s,r:SRC[s][2],u:u?(s==="M"?MK+u:PW+u):SRC[s][1]}});
 const KR={};for(const d of D){(KR[d.k]??={o:0,j:0})[d.r]++}
 const ST=k=>KR[k].o&&KR[k].j?"both":KR[k].j?"jp":"os";
