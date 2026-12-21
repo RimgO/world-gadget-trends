@@ -73,6 +73,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .side-j .it{border-left:4px solid var(--mint)}
 .side-o .it{border-left:4px solid var(--os)}
 .it .nm{font-weight:700;font-size:15px}
+.it .nm a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.it .ln{font-size:13px}
 .it .mk{color:var(--sub);font-size:13px}
 .it .ft{margin:4px 0}
 .it .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
@@ -464,7 +466,7 @@ Belkin Portable Charger 25K|Belkin|power||携帯性|E||巻き取り・磁気ケ�
 Apple Watch Ultra 4|Apple|wear|アップル、2027年にApple Watch全3モデルを全面刷新か。watchOSも健康トラッキング中心に抜本見直しとの|健康計測,長持ち|P|post-139707/|スマートウォッチ
 S100||cam|外して撮る 手元で見る 親指サイズに最大4Kを凝縮した分離式カメラ「S100」|高画質|M|s100/|ミラーレスカメラ
 MakerPi Tiwrench||hobby|工具をもっとスマートに。持ち歩ける多機能レンチMakerPi Tiwrench||M|tiwrench/|DIY工具`;
-const D=RAW.split("\n").map(l=>{const [n,m,g,f,t,s,u,k]=l.split("|");return{n,m,g,f,k,t:t?t.split(","):[],s,r:SRC[s][2],u:u?(s==="M"?MK+u:PW+u):SRC[s][1]}});
+const D=RAW.split("\n").map(l=>{const [n,m,g,f,t,s,u,k,o]=l.split("|");return{n,m,g,f,k,o:o||"",t:t?t.split(","):[],s,r:SRC[s][2],u:u?(s==="M"?MK+u:PW+u):SRC[s][1]}});
 const KR={};for(const d of D){(KR[d.k]??={o:0,j:0})[d.r]++}
 const ST=k=>KR[k].o&&KR[k].j?"both":KR[k].j?"jp":"os";
 for(const d of D)d.st=ST(d.k);
@@ -570,7 +572,7 @@ svg.addEventListener("keydown",e=>{const g=e.target.closest(".nd");if(g&&(e.key=
 
 $("scope").innerHTML=[["","すべて"],["both","日米共通"],["jp","日本のみ"],["os","海外のみ"]].map(([v,l])=>`<button class="chip" data-s="${v}" aria-pressed="${v===""}">${l}</button>`).join("");
 $("tags").innerHTML='<span class="clab">機能</span><button class="chip" data-t="" aria-pressed="true">すべて</button>'+TAGS.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("");
-const card=d=>`<div class="it"><div class="nm">${esc(d.n)}</div><div class="mk">${esc(d.m)}</div><div class="ft">${esc(d.f)}</div>${d.t.length?`<div class="tg">${d.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<div class="bd ${d.st}">${STL[d.st]}：${esc(d.k)}</div>${WHY[d.n]?`<div class="why"><b class="${WHY[d.n][0]}">${WL[WHY[d.n][0]]}</b>${esc(WHY[d.n][1])}。${esc(WHY[d.n][2])}${WHY[d.n][3]?` <a href="${esc(WHY[d.n][3])}" target="_blank" rel="noopener">根拠</a>`:""}</div>`:""}<a href="${esc(d.u)}" target="_blank" rel="noopener">出典: ${esc(SRC[d.s][0].replace(/（.*$/,""))}</a></div>`;
+const card=d=>`<div class="it"><div class="nm">${d.o?`<a href="${esc(d.o)}" target="_blank" rel="noopener">${esc(d.n)}</a>`:esc(d.n)}</div><div class="mk">${esc(d.m)}</div><div class="ft">${esc(d.f)}</div>${d.t.length?`<div class="tg">${d.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<div class="bd ${d.st}">${STL[d.st]}：${esc(d.k)}</div>${WHY[d.n]?`<div class="why"><b class="${WHY[d.n][0]}">${WL[WHY[d.n][0]]}</b>${esc(WHY[d.n][1])}。${esc(WHY[d.n][2])}${WHY[d.n][3]?` <a href="${esc(WHY[d.n][3])}" target="_blank" rel="noopener">根拠</a>`:""}</div>`:""}<div class="ln">${d.o?`<a href="${esc(d.o)}" target="_blank" rel="noopener">製品ページ</a> ・ `:""}<a href="${esc(d.u)}" target="_blank" rel="noopener">出典: ${esc(SRC[d.s][0].replace(/（.*$/,""))}</a></div></div>`;
 const render=()=>{
  const ok=d=>(!sf||d.s===sf)&&(!gf||d.g===gf)&&(!tag||d.t.includes(tag))&&(!st||d.st===st)&&(!key||d.k===key)&&(!q||(d.n+d.m+d.f+d.k).toLowerCase().includes(q));
  const ord={both:0,jp:1,os:1};
