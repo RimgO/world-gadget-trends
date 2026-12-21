@@ -27,13 +27,14 @@ REPORT = um.REPORT
 SOCIAL = ("twitter.com", "x.com", "facebook.com", "instagram.com", "youtube.com", "youtu.be", "line.me",
           "pinterest.", "hatena.ne.jp", "threads.net", "tiktok.com", "feedly.com", "linkedin.com",
           "doubleclick.net", "googlesyndication", "google.com/maps", "flipboard.com", "reddit.com",
-          "wikipedia.org", "gravatar.com", "wp.com")
+          "wikipedia.org", "gravatar.com", "wp.com", "google.com", "google.co.jp", "apple.com/jp/app-store",
+          "b.hatena", "getpocket", "note.com/intent")
 SHOPS = ("amazon.", "amzn.", "rakuten.", "shopping.yahoo", "store.shopping.yahoo", "bestbuy.com", "walmart.com",
          "target.com", "ebay.", "kakaku.com", "yodobashi.com", "biccamera.com", "costco", "bhphotovideo",
          "aliexpress", "mercari", "qoo10")
 REDIRECTORS = ("shop.gizmodo.com/go", "px.a8.net", "hb.afl.rakuten", "valuecommerce", "af.moshimo.com",
                "amzn.to", "linksynergy", "skimresources", "howl.me", "bit.ly", "t.co/", "a.r10.to",
-               "c.affitch", "click.", "redirect", "/go/")
+               "c.affitch", "click.", "redirect", "/go/", "afi-b.com", "accesstrade", "rentracks", "felmat")
 ARTICLE_HOSTS = ("digital-style.jp", "ryuforest.com", "esquire.com", "gizmodo.com", "phileweb.com",
                  "magazine.makuake.com", "hearstapps", "hearst")
 UA = {"User-Agent": um.UA, "Accept-Language": "ja,en;q=0.8"}
@@ -82,6 +83,7 @@ def usable(url: str) -> bool:
 
 
 _cache: dict[str, str] = {}
+BROWSER_PAGE = None  # main() で Playwright のページを入れる（requests で追えない転送用）
 
 
 def resolve(url: str) -> str:
@@ -105,6 +107,16 @@ def resolve(url: str) -> str:
                     out = m.group(1)
             except Exception as e:
                 print(f"  転送を追えませんでした {url}: {e}", file=sys.stderr)
+            if host(out) == host(url) and BROWSER_PAGE is not None:  # ブラウザで開いて転送先を見る
+                try:
+                    BROWSER_PAGE.goto(url, wait_until="domcontentloaded", timeout=30000)
+                    BROWSER_PAGE.wait_for_timeout(4000)
+                    out = BROWSER_PAGE.url
+                except Exception as e:
+                    out = BROWSER_PAGE.url if BROWSER_PAGE.url.startswith("http") else url
+                    print(f"  ブラウザでも転送を追えませんでした {url}: {e}", file=sys.stderr)
+                if host(out) == host(url):
+                    out = url
     _cache[url] = out
     return out
 
@@ -151,22 +163,24 @@ def main(all_rows: bool):
         if r[6]:
             assign(r, um.MAKUAKE_BASE + r[6])
 
-    # Gizmodo: Actions から読めないので手動で取ったリンク一覧を使う
-    giz = []
-    if GIZMODO_LINKS.exists():
-        for line in GIZMODO_LINKS.read_text(encoding="utf-8").splitlines():
-            if line and not line.startswith("#") and "\t" in line:
-                n, url = line.split("\t", 1)
-                giz.append((n, url.strip()))
-    idx = {um.norm(r[0]): r for r in need("G")}
-    for n, url in giz:
-        r = um.match_existing({"name": n, "href": ""}, idx, rules["aliases"])
-        if r:
-            assign(r, pick([url]))
-
     with sync_playwright() as p:
         browser = p.chromium.launch()
         ctx = browser.new_context(user_agent=um.UA, locale="ja-JP", viewport={"width": 1280, "height": 2000})
+        global BROWSER_PAGE
+        BROWSER_PAGE = ctx.new_page()
+        # Gizmodo: Actions から読めないので手動で取ったリンク一覧を使う
+        giz = []
+        if GIZMODO_LINKS.exists():
+            for line in GIZMODO_LINKS.read_text(encoding="utf-8").splitlines():
+                if line and not line.startswith("#") and "\t" in line:
+                    n, url = line.split("\t", 1)
+                    giz.append((n, url.strip()))
+        idx = {um.norm(r[0]): r for r in need("G")}
+        for n, url in giz:
+            r = um.match_existing({"name": n, "href": ""}, idx, rules["aliases"])
+            if r:
+                assign(r, pick([url]))
+
         for key, conf in rules["sources"].items():
             mine = need(key)
             if not mine or key in ("G", "M"):
@@ -185,6 +199,9 @@ def main(all_rows: bool):
                         name = re.sub(r"\s*[（(][^）)]*[）)]\s*$", "",
                                       um.clean_title(re.split(r"\s*[|｜]\s*", (text or "").split("\n")[0])[0]))
                         r = um.match_existing({"name": name, "href": ""}, idx, rules["aliases"])
+                        if not r:  # 型番だけの既存名（MH40 など）は見出し全体に含まれるかで照合
+                            ht = um.norm(text or "")
+                            r = next((x for k, x in idx.items() if len(k) >= 3 and id(x) not in done and k in ht), None)
                         if r and id(r) not in done:
                             assign(r, pick(links))
                 else:  # ニュース記事（Phile-web）: 各記事ページの本文から外部リンクを拾う
