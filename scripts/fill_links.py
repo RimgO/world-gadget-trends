@@ -28,7 +28,8 @@ SOCIAL = ("twitter.com", "x.com", "facebook.com", "instagram.com", "youtube.com"
           "pinterest.", "hatena.ne.jp", "threads.net", "tiktok.com", "feedly.com", "linkedin.com",
           "doubleclick.net", "googlesyndication", "google.com/maps", "flipboard.com", "reddit.com",
           "wikipedia.org", "gravatar.com", "wp.com", "google.com", "google.co.jp", "apple.com/jp/app-store",
-          "b.hatena", "getpocket", "note.com/intent")
+          "b.hatena", "getpocket", "note.com/intent", "outbrain.com", "taboola.com", "logly.co.jp",
+          "popin.cc", "microad", "ad-stir", "adingo", "i-mobile")
 SHOPS = ("amazon.", "amzn.", "rakuten.", "shopping.yahoo", "store.shopping.yahoo", "bestbuy.com", "walmart.com",
          "target.com", "ebay.", "kakaku.com", "yodobashi.com", "biccamera.com", "costco", "bhphotovideo",
          "aliexpress", "mercari", "qoo10")
@@ -219,6 +220,16 @@ def main(all_rows: bool):
             finally:
                 page.close()
         browser.close()
+
+    # 同じ記事内で重複登録された製品（「MH40」と「Master&Dynamic MH40」など）は相手のリンクを共有
+    for r in todo:
+        if id(r) in done:
+            continue
+        nr = um.norm(r[0])
+        twin = next((x for x in filled if x[5] == r[5] and len(nr) >= 3
+                     and (nr in um.norm(x[0]) or um.norm(x[0]) in nr)), None)
+        if twin:
+            assign(r, twin[8])
 
     failed = [r for r in todo if id(r) not in done]
     um.save_index(html, rows)
