@@ -26,6 +26,8 @@ RULES = ROOT / "data" / "rules.json"
 REPORT = ROOT / "update-report.md"
 DEBUG_DIR = ROOT / "debug"
 JST = timezone(timedelta(hours=9))
+MAKUAKE_BASE = "https://www.makuake.com/project/"
+PHILEWEB_BASE = "https://gadget.phileweb.com/"
 MAX_NEW_PER_SOURCE = 15  # 抽出ミスで大量追加されるのを防ぐ上限
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -39,7 +41,7 @@ def load_index():
     for k, title, url, region in re.findall(r'(\w+):\["([^"]*)","([^"]*)","([oj])"\]', m.group(1)):
         src[k] = {"title": title, "url": url, "region": region}
     raw = re.search(r"const RAW=`(.*?)`;", html, re.S).group(1)
-    rows = [line.split("|") for line in raw.split("\n") if line.strip()]
+    rows = [(line.split("|") + [""] * 9)[:9] for line in raw.split("\n") if line.strip()]
     genres = re.findall(r'\["(\w+)","[^"]*","[^"]*"\]', re.search(r"const GEN=\[(.*?)\];", html, re.S).group(1))
     tags = json.loads(re.search(r"const TAGS=(\[.*?\]);", html).group(1))
     return html, src, rows, genres, tags
@@ -262,7 +264,7 @@ def main():
             elif key == "P":
                 url = url.replace("https://gadget.phileweb.com/", "")
             feature = c["headline"] if c["headline"] != name else ""
-            row = [name, maker, g, feature[:60].replace("|", "／"), ",".join(t), key, url if key in ("M", "P") else "", k]
+            row = [name, maker, g, feature[:60].replace("|", "／"), ",".join(t), key, url if key in ("M", "P") else "", k, ""]
             rows.append(row)
             index[norm(name)] = row
             added.append((key, row))
